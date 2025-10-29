@@ -35,7 +35,7 @@ const titleId = "about-dialog-title";
       </p>
       <p>
         サブドメインやaviutl2のGitHub
-        Organizationは、AviUtl2に関連するプロジェクトやコミュニティに対して可能な限り提供したいと考えています。<br />
+        Organizationは、AviUtl2に自体に強く関連するプロジェクトやコミュニティに対して可能な限り提供したいと考えています。<br />
         サブドメインの作成やリポジトリの移管を希望する場合は、<a
           href="https://github.com/aviutl2/transfer-requests"
           target="_blank"
