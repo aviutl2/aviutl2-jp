@@ -34,6 +34,15 @@ const titleId = "about-dialog-title";
         将来的に、KENくん様など信頼できる方からの要望があれば譲渡する予定です。<br />
       </p>
       <p>
+        このサイトへのリンクの追加は歓迎しております。
+        <a
+          href="https://github.com/aviutl2/aviutl2-jp"
+          target="_blank"
+          un-text="hover:underline"
+          >GitHubリポジトリ</a
+        >からPull Requestを送信してください。
+      </p>
+      <p>
         サブドメインやaviutl2のGitHub
         Organizationは、AviUtl2に自体に強く関連するプロジェクトやコミュニティに対して可能な限り提供したいと考えています。<br />
         サブドメインの作成やリポジトリの移管を希望する場合は、<a
