@@ -2,15 +2,36 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { data, type Section } from "./data.ts";
 import SectionInfo from "./components/SectionInfo.vue";
+import AboutDialog from "./components/AboutDialog.vue";
 
 const section = ref<Section | undefined>(undefined);
-const clearSection = () => {
+const showAbout = ref(false);
+
+const openSection = (value: Section) => {
+  showAbout.value = false;
+  section.value = value;
+};
+
+const closeSection = () => {
   section.value = undefined;
+};
+
+const openAbout = () => {
+  closeSection();
+  showAbout.value = true;
+};
+
+const closeAbout = () => {
+  showAbout.value = false;
 };
 
 const handleKeydown = (event: KeyboardEvent) => {
   if (event.key === "Escape") {
-    clearSection();
+    if (section.value) {
+      closeSection();
+    } else if (showAbout.value) {
+      closeAbout();
+    }
   }
 };
 
@@ -36,7 +57,7 @@ onBeforeUnmount(() => {
             un-text="hover:underline"
             >{{ item.title }}</a
           >
-          <a v-else-if="item.type === 'section'" @click="section = item">
+          <a v-else-if="item.type === 'section'" @click="openSection(item)">
             {{ item.title }}
           </a>
           <span v-if="index < data.length - 1">|</span>
@@ -44,11 +65,11 @@ onBeforeUnmount(() => {
       </nav>
     </div>
   </main>
-  <SectionInfo :section="section" @close="clearSection" />
+  <SectionInfo :section="section" @close="closeSection" />
+  <AboutDialog :open="showAbout" @close="closeAbout" />
   <footer
-    un-text="sm"
+    un-text="sm slate-500"
     un-py="6"
-    un-text-slate-500
     un-bg="white/50"
     un-backdrop-blur="md"
     un-gap="4"
@@ -68,6 +89,15 @@ onBeforeUnmount(() => {
         >GitHub</a
       ></span
     >
+    |
+    <a
+      type="button"
+      un-cursor="pointer"
+      un-text="slate-500 hover:underline"
+      @click="openAbout"
+    >
+      このページについて
+    </a>
   </footer>
 </template>
 

@@ -91,7 +91,7 @@ export const data: Array<Section | Link> = [
       },
       {
         type: "link",
-        title: "AviUtl ExEdit2 Wiki",
+        title: "AviUtl2のWiki",
         description: "AviUtl ExEdit2（通称：AviUtl2）についての情報をまとめるための非公式@Wiki。 ",
         maintainer: {
           name: "廣田 ひろあき（仮）",
