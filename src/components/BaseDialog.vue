@@ -31,6 +31,7 @@ const isOpen = computed(() => props.open);
         un-items="center"
         un-justify="center"
         un-z="50"
+        un-p="4 md:8"
         @click.self="emit('close')"
       >
         <div
@@ -39,7 +40,9 @@ const isOpen = computed(() => props.open);
           un-shadow="xl"
           un-max-w="xl"
           un-w="full"
-          un-p="6"
+          un-p="4 md:6"
+          un-max-h="full"
+          un-overflow="y-auto"
         >
           <slot />
         </div>

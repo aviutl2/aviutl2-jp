@@ -2,6 +2,7 @@ export type Link = {
   type: "link";
   title: string;
   url: string;
+  official?: boolean;
 };
 export type Section = {
   type: "section";
@@ -23,10 +24,11 @@ export const data: Array<Section | Link> = [
     type: "link",
     title: "公式サイト",
     url: "https://spring-fragrance.mints.ne.jp/aviutl/",
+    official: true,
   },
   {
     type: "link",
-    title: "Web版ドキュメント",
+    title: "非公式Web版ドキュメント",
     url: "https://docs.aviutl2.jp",
   },
   {
@@ -92,7 +94,8 @@ export const data: Array<Section | Link> = [
       {
         type: "link",
         title: "AviUtl2のWiki",
-        description: "AviUtl ExEdit2（通称：AviUtl2）についての情報をまとめるための非公式@Wiki。 ",
+        description:
+          "AviUtl ExEdit2（通称：AviUtl2）についての情報をまとめるための非公式@Wiki。 ",
         maintainer: {
           name: "廣田 ひろあき（仮）",
           url: "https://x.com/hirota_hiroaki",

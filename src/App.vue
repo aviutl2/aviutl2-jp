@@ -46,21 +46,52 @@ onBeforeUnmount(() => {
 
 <template>
   <main un-grid un-place-items="center">
-    <div un-flex un-size="max" un-flex-col un-items="center" un-gap="6">
-      <h1 un-text="4xl">AviUtl2 User Portal</h1>
-      <nav id="nav" un-flex un-gap="3" un-justify="center">
+    <div
+      un-flex
+      un-size="max"
+      un-flex-col
+      un-items="center"
+      un-gap="6"
+      un-px="4"
+      md:un-px="0"
+      un-w="full"
+      md:un-w="auto"
+    >
+      <h1 un-text="3xl md:4xl">AviUtl2 User Portal</h1>
+      <nav
+        id="nav"
+        aria-label="主要リンク"
+        un-flex="~ col md:row"
+        un-items="center"
+        un-justify="center"
+        un-gap="2"
+        un-w="full"
+      >
         <template v-for="(item, index) in data" :key="index">
           <a
             v-if="item.type === 'link'"
             :href="item.url"
             target="_blank"
-            un-text="hover:underline"
-            >{{ item.title }}</a
+            rel="noreferrer"
+            :un-font="item.official ? 'bold' : 'normal'"
           >
-          <a v-else-if="item.type === 'section'" @click="openSection(item)">
             {{ item.title }}
           </a>
-          <span v-if="index < data.length - 1">|</span>
+          <a
+            v-else-if="item.type === 'section'"
+            role="button"
+            un-cursor="pointer"
+            @click="openSection(item)"
+          >
+            {{ item.title }}
+          </a>
+          <span
+            v-if="index < data.length - 1"
+            un-hidden="~"
+            un-inline-block="md:~"
+          >
+            |
+          </span>
         </template>
       </nav>
     </div>
@@ -68,28 +99,37 @@ onBeforeUnmount(() => {
   <SectionInfo :section="section" @close="closeSection" />
   <AboutDialog :open="showAbout" @close="closeAbout" />
   <footer
-    un-text="sm slate-500"
+    un-text="sm slate-500 center"
     un-py="6"
     un-bg="white/50"
     un-backdrop-blur="md"
-    un-gap="4"
-    un-flex
+    un-gap="3"
+    md:un-gap="4"
+    un-flex="~ col md:row"
+    un-items="center"
     un-justify="center"
   >
     <span
       >Created by
-      <a href="https://sevenc7c.com" target="_blank" un-text="[#48b0d5]"
+      <a
+        href="https://sevenc7c.com"
+        target="_blank"
+        rel="noreferrer"
+        un-text="[#48b0d5]"
         >Nanashi.</a
       ></span
     >
-    |
+    <span aria-hidden="true" un-hidden un-inline-block="md:~"> | </span>
     <span
       >Source Available on
-      <a href="https://github.com/aviutl2/aviutl2-jp" target="_blank"
+      <a
+        href="https://github.com/aviutl2/aviutl2-jp"
+        target="_blank"
+        rel="noreferrer"
         >GitHub</a
       ></span
     >
-    |
+    <span aria-hidden="true" un-hidden un-inline-block="md:~"> | </span>
     <a
       type="button"
       un-cursor="pointer"
