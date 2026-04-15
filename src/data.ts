@@ -83,16 +83,6 @@ export const data: Array<Section | Link> = [
     items: [
       {
         type: "link",
-        title: "AviUtl ExEdit2 Wiki",
-        description: "Material for Mkdocsで作成されたAviUtl ExEdit2のWiki。",
-        maintainer: {
-          name: "はるくん",
-          url: "https://github.com/Hallkun19",
-        },
-        url: "https://hallkun19.github.io/AviUtl2Wiki/",
-      },
-      {
-        type: "link",
         title: "AviUtl2のWiki",
         description:
           "AviUtl ExEdit2（通称：AviUtl2）についての情報をまとめるための非公式@Wiki。 ",
@@ -101,6 +91,17 @@ export const data: Array<Section | Link> = [
           url: "https://x.com/hirota_hiroaki",
         },
         url: "https://w.atwiki.jp/aviutlexedit2/",
+      },
+      {
+        type: "link",
+        title: "AviUtl2 カタログ",
+        description:
+          " AviUtl2 のプラグインやスクリプトを、検索・インストール・アップデートまで一括管理できる デスクトップ向けカタログアプリです。 ",
+        maintainer: {
+          name: "Neosku",
+          url: "https://x.com/Neosku_",
+        },
+        url: "https://github.com/Neosku/aviutl2-catalog",
       },
     ],
   },
